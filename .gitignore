@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+build/
+dist/
+# Real (non-simulated) data must never be committed
+data/raw/
+data/real/
