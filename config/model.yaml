@@ -1,0 +1,118 @@
+# RQ2 (uptake and pregnancies averted) and RQ3 (Medicaid cost-benefit) model inputs.
+#
+# Each parameter has a base-case value, a low/high range for one-way sensitivity
+# analysis, a distribution for the probabilistic sensitivity analysis (PSA), and
+# a source. Values marked "PLACEHOLDER" are stand-ins until the NSFG public-use
+# file is processed (scripts/nsfg_cohort.py); all other values follow the study
+# proposal's Appendix C and D (Table D1).
+#
+# PSA distributions:
+#   beta:    mean = base, sd given (for probabilities and shares)
+#   gamma:   mean = base, sd given (for costs)
+#   uniform: between low and high
+#   fixed:   not varied in the PSA
+
+cohort_size: 100000          # Medicaid-enrolled people ages 15-45
+reference_price: 20          # current retail price, USD per month
+months_of_use: 12            # 1-year static cohort
+scenarios:                   # out-of-pocket price under each subsidy scenario
+  "Free ($0)": 0
+  "$5": 5
+  "$10": 10
+
+# Elasticity inputs come from RQ1 (results/rq1/elasticity_all_models.csv).
+elasticity_model: "OLS + $0 indicator"
+elasticity_subgroups:
+  overall: overall
+  none: prior_none                  # initiation elasticity (former non-users)
+  less_effective: prior_less_effective  # upgrading elasticity (less-effective users)
+
+parameters:
+  risk_share:
+    label: "Share of cohort at risk (sexually active, no or less-effective method)"
+    base: 0.25
+    low: 0.20
+    high: 0.30
+    psa: {dist: beta, sd: 0.025}
+    source: "PLACEHOLDER: NSFG 2022-2023 (proposal illustrative value)"
+  share_none_in_risk:
+    label: "Share of at-risk group using no method (vs less-effective)"
+    base: 0.55
+    low: 0.45
+    high: 0.65
+    psa: {dist: beta, sd: 0.05}
+    source: "PLACEHOLDER: NSFG 2022-2023"
+  baseline_uptake:
+    label: "Baseline OTC pill uptake at $20"
+    base: 0.15
+    low: 0.10
+    high: 0.25
+    psa: {dist: beta, sd: 0.035}
+    source: "Proposal Table D1 (Rodriguez et al. 2025; NSFG)"
+  calibration:
+    label: "Stated-preference calibration factor"
+    base: 0.50
+    low: 0.33
+    high: 0.67
+    psa: {dist: uniform}
+    source: "Proposal Table D1 (Hensher et al. 2005; Loomis 2011)"
+  preg_rate_none:
+    label: "Annual pregnancy rate, no method"
+    base: 0.50
+    low: 0.30
+    high: 0.85
+    psa: {dist: beta, sd: 0.10}
+    source: "Proposal Table D1 (NSFG; Trussell)"
+  preg_rate_less:
+    label: "Annual pregnancy rate, less-effective methods"
+    base: 0.20
+    low: 0.15
+    high: 0.28
+    psa: {dist: beta, sd: 0.03}
+    source: "Proposal Table D1 (Trussell)"
+  pill_failure:
+    label: "Pill typical-use failure rate"
+    base: 0.09
+    low: 0.003
+    high: 0.09
+    psa: {dist: beta, sd: 0.015}
+    source: "Proposal Table D1 (Trussell); low = perfect use"
+  cost_per_pregnancy:
+    label: "Medicaid cost per pregnancy (maternal, 2024 USD)"
+    base: 13000
+    low: 10000
+    high: 18000
+    psa: {dist: gamma, sd: 2000}
+    source: "Proposal Table D1 (Foster et al. 2015; Peterson-KFF 2024)"
+  admin_rate:
+    label: "Administrative cost rate (share of subsidy)"
+    base: 0.05
+    low: 0.03
+    high: 0.10
+    psa: {dist: beta, sd: 0.015}
+    source: "Proposal Table D1 (MACPAC 2024)"
+
+# Equity breakdown. Each subgroup's share of the at-risk group comes from NSFG.
+# Its elasticity is RQ1's subgroup estimate, applied relative to the overall
+# estimate (eps_group,method = eps_method * eps_group / eps_overall).
+equity_groups:
+  adolescent_15_19:
+    label: "Adolescents (15–19)"
+    share_of_risk: 0.20
+    source: "PLACEHOLDER: NSFG 2022-2023"
+  adult_20_45:
+    label: "Adults (20–45)"
+    share_of_risk: 0.80
+    source: "PLACEHOLDER: NSFG 2022-2023"
+  people_of_color:
+    label: "People of color"
+    share_of_risk: 0.58
+    source: "PLACEHOLDER: NSFG 2022-2023"
+  white_nh:
+    label: "White, non-Hispanic"
+    share_of_risk: 0.42
+    source: "PLACEHOLDER: NSFG 2022-2023"
+
+psa:
+  draws: 5000
+  seed: 20261204

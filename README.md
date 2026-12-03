@@ -18,21 +18,25 @@ In 2023 the FDA approved the first daily oral contraceptive sold without a presc
 |---|---|---|
 | Simulated survey | Stated-preference survey with randomized price ($0, $5, $10, $20, $30, $40) and a 5-point purchase-likelihood answer. n = 6,000, with known subgroup elasticities built in | ✅ |
 | RQ1 | Likert → probability mapping, OLS and ordinal logit, point and arc elasticities, subgroup estimates and difference tests, zero-price effect, Monte Carlo check of bias and coverage | ✅ |
-| RQ2 | Decision-analytic 1-year cohort model of 100,000 Medicaid enrollees (NSFG-based), stated-preference calibration, pregnancies averted | 🔜 |
-| RQ3 | Medicaid cost–benefit analysis: benefit–cost ratios by subgroup, one-way (tornado) and probabilistic sensitivity analysis | 🔜 |
+| RQ2 | Decision-analytic 1-year cohort model of 100,000 Medicaid enrollees, stated-preference calibration, pregnancies averted by initiators and switchers | ✅ (NSFG cohort shares pending) |
+| RQ3 | Medicaid cost–benefit analysis: benefit–cost ratios overall and by subgroup, one-way (tornado) and probabilistic sensitivity analysis (5,000 draws) | ✅ |
 | Dashboard | Interactive Streamlit app for exploring price and policy scenarios | 🔜 |
 
 ## Repository layout
 
 ```
 config/simulation.yaml     Simulation settings (every assumption in one place)
+config/model.yaml          RQ2/RQ3 inputs: base case, ranges, PSA distributions, sources
 src/otcpill/simulate.py    Generates the simulated survey and its "answer key"
 src/otcpill/subgroups.py   Shared subgroup definitions
 src/otcpill/elasticity.py  RQ1 estimators (OLS, $0 indicator, log price, ordinal logit, arc)
 src/otcpill/rq1.py         Runs RQ1 end to end: tables, figures, summary report
 src/otcpill/validation.py  Monte Carlo check of bias and CI coverage
+src/otcpill/cba.py         RQ2/RQ3 cohort model, one-way sensitivity, PSA
+src/otcpill/rq23.py        Runs RQ2/RQ3 end to end: tables, figures, summary report
 data/simulated/            Simulated survey (CSV) and true parameters (JSON)
 results/rq1/               RQ1 output (CSV tables, figures, summary.md)
+results/rq23/              RQ2/RQ3 output (CSV tables, figures, summary.md)
 docs/data_dictionary.md    Variable definitions
 tests/                     Automated checks
 ```
@@ -45,6 +49,7 @@ pip install -e ".[dev]"
 python -m otcpill.simulate --config config/simulation.yaml --out data/simulated
 python -m otcpill.validation --reps 200 --out results/rq1   # ~2 min
 python -m otcpill.rq1 --truth data/simulated/true_parameters.json --out results/rq1
+python -m otcpill.rq23 --config config/model.yaml --out results/rq23
 pytest
 ```
 
@@ -74,6 +79,28 @@ True elasticities at the $20 reference price (simulated):
 - **The demand curve bends.** Arc elasticity rises from −0.06 ($0–$5) to −1.56 ($30–$40), so the response to a subsidy depends on where you start on the curve.
 - **The estimators work.** Across 200 re-simulated datasets, bias is under 0.002 and 93–97% of 95% CIs contain the truth.
 - **Robustness:** ordinal logit, log price on the $5–$40 arms, and alternative Likert mappings are reported in [`results/rq1/summary.md`](results/rq1/summary.md). The mapping choice moves the estimate the most (−0.58 to −0.84), which is worth flagging for real-data work.
+
+## RQ2 and RQ3 results (simulated data, placeholder cohort inputs)
+
+![Benefit–cost ratio by scenario](results/rq23/bcr_by_scenario.png)
+
+Per 100,000 Medicaid enrollees ages 15–45 over one year:
+
+| | Free ($0) | $5 | $10 |
+|---|---|---|---|
+| Additional pill users (calibrated) | 1,424 | 934 | 622 |
+| Pregnancies averted | 395 | 260 | 173 |
+| Medicaid program cost | $1.30M | $0.89M | $0.55M |
+| Net benefit | $3.84M | $2.49M | $1.70M |
+| Benefit–cost ratio (95% PSA interval) | 3.9 (1.9–6.6) | 3.8 (1.8–6.4) | 4.1 (1.9–7.0) |
+
+- **Every scenario pays for itself.** In 5,000 probabilistic draws, the benefit–cost ratio exceeds 1 in more than 99.9% of draws for every scenario.
+- **Free averts the most pregnancies; $10 returns the most per dollar.** This is the policy trade-off between reach and efficiency.
+- **The pregnancy rate among non-users, cost per pregnancy, and calibration factor drive the ratio.** Baseline uptake and at-risk share scale costs and benefits equally. They change the program's size but not its benefit–cost ratio.
+- **Adolescents get the highest return** (BCR 4.5 at $5), because they are the most price-sensitive.
+- The model reproduces the proposal's worked example exactly (`tests/test_cba.py`).
+
+Full results: [`results/rq23/summary.md`](results/rq23/summary.md).
 
 ## Author
 
