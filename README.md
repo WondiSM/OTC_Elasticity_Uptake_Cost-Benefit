@@ -4,6 +4,10 @@
 
 > ⚠️ **This project uses simulated data.** The real survey data are not yet available. Every number shown here comes from a documented simulation (`config/simulation.yaml`). The code is written so the real data can be swapped in without changes.
 
+![Dashboard preview](docs/dashboard_preview.png)
+
+**What this project shows:** a complete health-economics pipeline running from a randomized stated-preference price experiment to Medicaid budget impact. It covers causal estimation of price elasticity, validation against known truth, a decision-analytic cohort model, a cost–benefit analysis with one-way and probabilistic sensitivity analysis, and an interactive policy dashboard. Everything is reproducible from a single seed and covered by tests.
+
 ## The question
 
 In 2023 the FDA approved the first daily oral contraceptive sold without a prescription. At about $20 a month, out-of-pocket cost may be the next barrier to access, especially for uninsured people, adolescents, and people of color. Most Medicaid programs and insurers don't cover it. This project asks three questions:
@@ -20,7 +24,7 @@ In 2023 the FDA approved the first daily oral contraceptive sold without a presc
 | RQ1 | Likert → probability mapping, OLS and ordinal logit, point and arc elasticities, subgroup estimates and difference tests, zero-price effect, Monte Carlo check of bias and coverage | ✅ |
 | RQ2 | Decision-analytic 1-year cohort model of 100,000 Medicaid enrollees, stated-preference calibration, pregnancies averted by initiators and switchers | ✅ (NSFG cohort shares pending) |
 | RQ3 | Medicaid cost–benefit analysis: benefit–cost ratios overall and by subgroup, one-way (tornado) and probabilistic sensitivity analysis (5,000 draws) | ✅ |
-| Dashboard | Interactive Streamlit app for exploring price and policy scenarios | 🔜 |
+| Dashboard | Interactive Streamlit app: pick a subsidy price, change any assumption, and see demand, pregnancies averted, benefit–cost ratio, uncertainty, and equity results update live | ✅ |
 
 ## Repository layout
 
@@ -34,6 +38,7 @@ src/otcpill/rq1.py         Runs RQ1 end to end: tables, figures, summary report
 src/otcpill/validation.py  Monte Carlo check of bias and CI coverage
 src/otcpill/cba.py         RQ2/RQ3 cohort model, one-way sensitivity, PSA
 src/otcpill/rq23.py        Runs RQ2/RQ3 end to end: tables, figures, summary report
+app/streamlit_app.py       Interactive dashboard
 data/simulated/            Simulated survey (CSV) and true parameters (JSON)
 results/rq1/               RQ1 output (CSV tables, figures, summary.md)
 results/rq23/              RQ2/RQ3 output (CSV tables, figures, summary.md)
@@ -45,15 +50,26 @@ tests/                     Automated checks
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
-pip install -e ".[dev]"
+pip install -e ".[dev,app]"
 python -m otcpill.simulate --config config/simulation.yaml --out data/simulated
 python -m otcpill.validation --reps 200 --out results/rq1   # ~2 min
 python -m otcpill.rq1 --truth data/simulated/true_parameters.json --out results/rq1
 python -m otcpill.rq23 --config config/model.yaml --out results/rq23
 pytest
+streamlit run app/streamlit_app.py   # dashboard at http://localhost:8501
 ```
 
 The simulation is seeded, so it reproduces the committed data exactly.
+
+### Put the dashboard online
+
+The app is ready for [Streamlit Community Cloud](https://streamlit.io/cloud), which is free. Sign in with GitHub, choose **Create app**, pick this repository and branch, and set the main file path to `app/streamlit_app.py`. Dependencies install from `requirements.txt`.
+
+### Switching to the real data
+
+1. Put the real survey file in `data/real/`. That folder is git-ignored, so real data never get committed. Match the column names in [`docs/data_dictionary.md`](docs/data_dictionary.md).
+2. Run `python -m otcpill.rq1 --data data/real/survey.csv --out results/rq1`, leaving out `--truth`.
+3. Replace the `PLACEHOLDER` values in `config/model.yaml` with NSFG estimates, then run `python -m otcpill.rq23 --real-data`.
 
 ## The simulated data in brief
 
@@ -101,6 +117,14 @@ Per 100,000 Medicaid enrollees ages 15–45 over one year:
 - The model reproduces the proposal's worked example exactly (`tests/test_cba.py`).
 
 Full results: [`results/rq23/summary.md`](results/rq23/summary.md).
+
+## Limitations and next steps
+
+- **Simulated survey.** Results show the method, not the answer. The simulation's settings are illustrative.
+- **NSFG cohort shares are placeholders** (at-risk share, method mix, age and race composition). The next step is to process the NSFG 2022–2023 public-use file.
+- **Stated vs revealed preference.** Calibration handles hypothetical bias with a single factor (0.33–0.67). Validating against pharmacy sales data would be stronger.
+- **One-year static model.** Continuation, discontinuation, and longer-run savings are not modeled. Benefits count only Medicaid maternal costs, which is a lower bound.
+- **Possible extensions:** an R version, a payer scenario for uninsured people, and use of the survey's other price items (willingness to pay, response to a 25% price increase).
 
 ## Author
 

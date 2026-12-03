@@ -38,7 +38,7 @@ import statsmodels.api as sm
 from scipy.stats import norm
 from statsmodels.miscmodels.ordinal_model import OrderedModel
 
-from otcpill.subgroups import SUBGROUPS, subgroup_mask
+from otcpill.subgroups import subgroup_mask
 
 REFERENCE_PRICE = 20.0
 Z95 = norm.ppf(0.975)
