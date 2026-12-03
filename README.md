@@ -17,7 +17,7 @@ In 2023 the FDA approved the first daily oral contraceptive sold without a presc
 | Step | Method | Status |
 |---|---|---|
 | Simulated survey | Stated-preference survey with randomized price ($0, $5, $10, $20, $30, $40) and a 5-point purchase-likelihood answer. n = 6,000, with known subgroup elasticities built in | ✅ |
-| RQ1 | Likert → probability mapping, OLS and ordinal logit, point and arc elasticities, subgroup estimates, zero-price effect, recovery of known truth | 🔜 |
+| RQ1 | Likert → probability mapping, OLS and ordinal logit, point and arc elasticities, subgroup estimates and difference tests, zero-price effect, Monte Carlo check of bias and coverage | ✅ |
 | RQ2 | Decision-analytic 1-year cohort model of 100,000 Medicaid enrollees (NSFG-based), stated-preference calibration, pregnancies averted | 🔜 |
 | RQ3 | Medicaid cost–benefit analysis: benefit–cost ratios by subgroup, one-way (tornado) and probabilistic sensitivity analysis | 🔜 |
 | Dashboard | Interactive Streamlit app for exploring price and policy scenarios | 🔜 |
@@ -28,7 +28,11 @@ In 2023 the FDA approved the first daily oral contraceptive sold without a presc
 config/simulation.yaml     Simulation settings (every assumption in one place)
 src/otcpill/simulate.py    Generates the simulated survey and its "answer key"
 src/otcpill/subgroups.py   Shared subgroup definitions
+src/otcpill/elasticity.py  RQ1 estimators (OLS, $0 indicator, log price, ordinal logit, arc)
+src/otcpill/rq1.py         Runs RQ1 end to end: tables, figures, summary report
+src/otcpill/validation.py  Monte Carlo check of bias and CI coverage
 data/simulated/            Simulated survey (CSV) and true parameters (JSON)
+results/rq1/               RQ1 output (CSV tables, figures, summary.md)
 docs/data_dictionary.md    Variable definitions
 tests/                     Automated checks
 ```
@@ -39,6 +43,8 @@ tests/                     Automated checks
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
 python -m otcpill.simulate --config config/simulation.yaml --out data/simulated
+python -m otcpill.validation --reps 200 --out results/rq1   # ~2 min
+python -m otcpill.rq1 --truth data/simulated/true_parameters.json --out results/rq1
 pytest
 ```
 
@@ -57,6 +63,17 @@ True elasticities at the $20 reference price (simulated):
 | Adolescents (15–19) | −0.78 |
 | People of color | −0.65 |
 | Prior non-users | −0.81 |
+
+## RQ1 results (simulated)
+
+![Elasticity by subgroup](results/rq1/elasticity_by_subgroup.png)
+
+- **Overall elasticity at $20: −0.58** (95% CI −0.60 to −0.57). Demand is inelastic at the current price, so a subsidy raises use, though less than proportionally.
+- **Most price-sensitive groups:** uninsured (−0.73), adolescents (−0.71), and people not using any method before (−0.70). These are the groups a subsidy would reach most. Their differences from comparison groups are statistically significant. The gap between people of color and White respondents is small and not significant at this sample size.
+- **Zero-price effect:** when the pill is free, demand is 2.8 percentage points higher than the price slope alone predicts.
+- **The demand curve bends.** Arc elasticity rises from −0.06 ($0–$5) to −1.56 ($30–$40), so the response to a subsidy depends on where you start on the curve.
+- **The estimators work.** Across 200 re-simulated datasets, bias is under 0.002 and 93–97% of 95% CIs contain the truth.
+- **Robustness:** ordinal logit, log price on the $5–$40 arms, and alternative Likert mappings are reported in [`results/rq1/summary.md`](results/rq1/summary.md). The mapping choice moves the estimate the most (−0.58 to −0.84), which is worth flagging for real-data work.
 
 ## Author
 
