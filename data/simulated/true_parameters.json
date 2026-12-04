@@ -1,0 +1,383 @@
+{
+  "description": "True demand quantities implied by config/simulation.yaml for the simulated respondents. Outcome scale: Likert answer mapped to purchase probability.",
+  "seed": 20261203,
+  "n_respondents": 6000,
+  "price_arms": [
+    0,
+    5,
+    10,
+    20,
+    30,
+    40
+  ],
+  "reference_price": 20,
+  "likert_probability_map": {
+    "very_unlikely": 0.1,
+    "somewhat_unlikely": 0.3,
+    "neither": 0.5,
+    "somewhat_likely": 0.7,
+    "very_likely": 0.9
+  },
+  "subgroups": {
+    "overall": {
+      "n": 6000,
+      "expected_purchase_prob_by_price": {
+        "0": 0.8066,
+        "5": 0.7169,
+        "10": 0.6492,
+        "20": 0.4988,
+        "30": 0.3534,
+        "40": 0.2417
+      },
+      "point_elasticity_at_ref": -0.613,
+      "linear_slope_all_prices": -0.01418,
+      "linear_elasticity_all_prices": -0.5573,
+      "linear_slope_positive_prices": -0.01383,
+      "linear_elasticity_positive_prices": -0.5467,
+      "arc_elasticities": {
+        "0-5": -0.0589,
+        "5-10": -0.1485,
+        "10-20": -0.3931,
+        "20-30": -0.8531,
+        "30-40": -1.3139
+      },
+      "zero_price_effect": 0.0326
+    },
+    "uninsured": {
+      "n": 1113,
+      "expected_purchase_prob_by_price": {
+        "0": 0.8094,
+        "5": 0.7033,
+        "10": 0.6154,
+        "20": 0.4244,
+        "30": 0.258,
+        "40": 0.1648
+      },
+      "point_elasticity_at_ref": -0.8854,
+      "linear_slope_all_prices": -0.01649,
+      "linear_elasticity_all_prices": -0.7252,
+      "linear_slope_positive_prices": -0.01585,
+      "linear_elasticity_positive_prices": -0.7058,
+      "arc_elasticities": {
+        "0-5": -0.0701,
+        "5-10": -0.2,
+        "10-20": -0.5512,
+        "20-30": -1.2193,
+        "30-40": -1.5424
+      },
+      "zero_price_effect": 0.0328
+    },
+    "insured": {
+      "n": 4887,
+      "expected_purchase_prob_by_price": {
+        "0": 0.806,
+        "5": 0.7199,
+        "10": 0.6569,
+        "20": 0.5158,
+        "30": 0.3751,
+        "40": 0.2592
+      },
+      "point_elasticity_at_ref": -0.562,
+      "linear_slope_all_prices": -0.01366,
+      "linear_elasticity_all_prices": -0.524,
+      "linear_slope_positive_prices": -0.01337,
+      "linear_elasticity_positive_prices": -0.5153,
+      "arc_elasticities": {
+        "0-5": -0.0564,
+        "5-10": -0.1373,
+        "10-20": -0.3611,
+        "20-30": -0.7893,
+        "30-40": -1.2792
+      },
+      "zero_price_effect": 0.0326
+    },
+    "medicaid": {
+      "n": 1330,
+      "expected_purchase_prob_by_price": {
+        "0": 0.8065,
+        "5": 0.711,
+        "10": 0.6359,
+        "20": 0.4695,
+        "30": 0.3125,
+        "40": 0.2012
+      },
+      "point_elasticity_at_ref": -0.7152,
+      "linear_slope_all_prices": -0.01529,
+      "linear_elasticity_all_prices": -0.6313,
+      "linear_slope_positive_prices": -0.01488,
+      "linear_elasticity_positive_prices": -0.619,
+      "arc_elasticities": {
+        "0-5": -0.063,
+        "5-10": -0.1671,
+        "10-20": -0.4515,
+        "20-30": -1.0037,
+        "30-40": -1.5172
+      },
+      "zero_price_effect": 0.0326
+    },
+    "private": {
+      "n": 3254,
+      "expected_purchase_prob_by_price": {
+        "0": 0.8059,
+        "5": 0.7236,
+        "10": 0.6655,
+        "20": 0.5348,
+        "30": 0.4011,
+        "40": 0.2835
+      },
+      "point_elasticity_at_ref": -0.5063,
+      "linear_slope_all_prices": -0.01298,
+      "linear_elasticity_all_prices": -0.4837,
+      "linear_slope_positive_prices": -0.01273,
+      "linear_elasticity_positive_prices": -0.4764,
+      "arc_elasticities": {
+        "0-5": -0.0538,
+        "5-10": -0.1254,
+        "10-20": -0.3267,
+        "20-30": -0.7146,
+        "30-40": -1.2024
+      },
+      "zero_price_effect": 0.0326
+    },
+    "adolescent_15_19": {
+      "n": 799,
+      "expected_purchase_prob_by_price": {
+        "0": 0.8067,
+        "5": 0.7067,
+        "10": 0.6259,
+        "20": 0.4497,
+        "30": 0.2932,
+        "40": 0.1933
+      },
+      "point_elasticity_at_ref": -0.7756,
+      "linear_slope_all_prices": -0.01558,
+      "linear_elasticity_all_prices": -0.658,
+      "linear_slope_positive_prices": -0.01504,
+      "linear_elasticity_positive_prices": -0.6414,
+      "arc_elasticities": {
+        "0-5": -0.0661,
+        "5-10": -0.1818,
+        "10-20": -0.4913,
+        "20-30": -1.0531,
+        "30-40": -1.4378
+      },
+      "zero_price_effect": 0.0326
+    },
+    "adult_20_45": {
+      "n": 5201,
+      "expected_purchase_prob_by_price": {
+        "0": 0.8066,
+        "5": 0.7184,
+        "10": 0.6528,
+        "20": 0.5063,
+        "30": 0.3626,
+        "40": 0.2491
+      },
+      "point_elasticity_at_ref": -0.5909,
+      "linear_slope_all_prices": -0.01397,
+      "linear_elasticity_all_prices": -0.5431,
+      "linear_slope_positive_prices": -0.01364,
+      "linear_elasticity_positive_prices": -0.5333,
+      "arc_elasticities": {
+        "0-5": -0.0578,
+        "5-10": -0.1436,
+        "10-20": -0.379,
+        "20-30": -0.8269,
+        "30-40": -1.2987
+      },
+      "zero_price_effect": 0.0327
+    },
+    "people_of_color": {
+      "n": 2909,
+      "expected_purchase_prob_by_price": {
+        "0": 0.8071,
+        "5": 0.715,
+        "10": 0.6443,
+        "20": 0.4879,
+        "30": 0.3394,
+        "40": 0.2296
+      },
+      "point_elasticity_at_ref": -0.6479,
+      "linear_slope_all_prices": -0.01454,
+      "linear_elasticity_all_prices": -0.5806,
+      "linear_slope_positive_prices": -0.01414,
+      "linear_elasticity_positive_prices": -0.5687,
+      "arc_elasticities": {
+        "0-5": -0.0605,
+        "5-10": -0.1558,
+        "10-20": -0.4144,
+        "20-30": -0.8978,
+        "30-40": -1.3506
+      },
+      "zero_price_effect": 0.0326
+    },
+    "white_nh": {
+      "n": 3091,
+      "expected_purchase_prob_by_price": {
+        "0": 0.8063,
+        "5": 0.7186,
+        "10": 0.6538,
+        "20": 0.509,
+        "30": 0.3666,
+        "40": 0.2531
+      },
+      "point_elasticity_at_ref": -0.5816,
+      "linear_slope_all_prices": -0.01385,
+      "linear_elasticity_all_prices": -0.5362,
+      "linear_slope_positive_prices": -0.01353,
+      "linear_elasticity_positive_prices": -0.5265,
+      "arc_elasticities": {
+        "0-5": -0.0575,
+        "5-10": -0.1417,
+        "10-20": -0.3735,
+        "20-30": -0.8134,
+        "30-40": -1.2822
+      },
+      "zero_price_effect": 0.0327
+    },
+    "black_nh": {
+      "n": 971,
+      "expected_purchase_prob_by_price": {
+        "0": 0.8026,
+        "5": 0.7068,
+        "10": 0.6342,
+        "20": 0.4748,
+        "30": 0.3255,
+        "40": 0.2184
+      },
+      "point_elasticity_at_ref": -0.6744,
+      "linear_slope_all_prices": -0.01471,
+      "linear_elasticity_all_prices": -0.6,
+      "linear_slope_positive_prices": -0.01424,
+      "linear_elasticity_positive_prices": -0.5859,
+      "arc_elasticities": {
+        "0-5": -0.0635,
+        "5-10": -0.1624,
+        "10-20": -0.4311,
+        "20-30": -0.933,
+        "30-40": -1.3774
+      },
+      "zero_price_effect": 0.034
+    },
+    "hispanic": {
+      "n": 1253,
+      "expected_purchase_prob_by_price": {
+        "0": 0.809,
+        "5": 0.7168,
+        "10": 0.645,
+        "20": 0.4857,
+        "30": 0.3354,
+        "40": 0.2262
+      },
+      "point_elasticity_at_ref": -0.6619,
+      "linear_slope_all_prices": -0.0147,
+      "linear_elasticity_all_prices": -0.5886,
+      "linear_slope_positive_prices": -0.01431,
+      "linear_elasticity_positive_prices": -0.5768,
+      "arc_elasticities": {
+        "0-5": -0.0604,
+        "5-10": -0.1582,
+        "10-20": -0.4226,
+        "20-30": -0.9152,
+        "30-40": -1.3615
+      },
+      "zero_price_effect": 0.0319
+    },
+    "prior_none": {
+      "n": 1106,
+      "expected_purchase_prob_by_price": {
+        "0": 0.7848,
+        "5": 0.6747,
+        "10": 0.5923,
+        "20": 0.4188,
+        "30": 0.2693,
+        "40": 0.1807
+      },
+      "point_elasticity_at_ref": -0.8064,
+      "linear_slope_all_prices": -0.01527,
+      "linear_elasticity_all_prices": -0.6807,
+      "linear_slope_positive_prices": -0.01448,
+      "linear_elasticity_positive_prices": -0.6557,
+      "arc_elasticities": {
+        "0-5": -0.0754,
+        "5-10": -0.1951,
+        "10-20": -0.5148,
+        "20-30": -1.0863,
+        "30-40": -1.3786
+      },
+      "zero_price_effect": 0.0381
+    },
+    "prior_less_effective": {
+      "n": 1406,
+      "expected_purchase_prob_by_price": {
+        "0": 0.8075,
+        "5": 0.7135,
+        "10": 0.6401,
+        "20": 0.4773,
+        "30": 0.323,
+        "40": 0.2126
+      },
+      "point_elasticity_at_ref": -0.6897,
+      "linear_slope_all_prices": -0.01502,
+      "linear_elasticity_all_prices": -0.6113,
+      "linear_slope_positive_prices": -0.01462,
+      "linear_elasticity_positive_prices": -0.5993,
+      "arc_elasticities": {
+        "0-5": -0.0618,
+        "5-10": -0.1626,
+        "10-20": -0.4371,
+        "20-30": -0.964,
+        "30-40": -1.4428
+      },
+      "zero_price_effect": 0.0327
+    },
+    "prior_more_effective": {
+      "n": 3488,
+      "expected_purchase_prob_by_price": {
+        "0": 0.8132,
+        "5": 0.7316,
+        "10": 0.6709,
+        "20": 0.5328,
+        "30": 0.3923,
+        "40": 0.2728
+      },
+      "point_elasticity_at_ref": -0.5372,
+      "linear_slope_all_prices": -0.0135,
+      "linear_elasticity_all_prices": -0.5046,
+      "linear_slope_positive_prices": -0.0133,
+      "linear_elasticity_positive_prices": -0.4986,
+      "arc_elasticities": {
+        "0-5": -0.0528,
+        "5-10": -0.1297,
+        "10-20": -0.3441,
+        "20-30": -0.7595,
+        "30-40": -1.2581
+      },
+      "zero_price_effect": 0.0309
+    },
+    "rural": {
+      "n": 1084,
+      "expected_purchase_prob_by_price": {
+        "0": 0.8099,
+        "5": 0.7194,
+        "10": 0.6499,
+        "20": 0.4953,
+        "30": 0.3469,
+        "40": 0.2353
+      },
+      "point_elasticity_at_ref": -0.6335,
+      "linear_slope_all_prices": -0.01446,
+      "linear_elasticity_all_prices": -0.5708,
+      "linear_slope_positive_prices": -0.0141,
+      "linear_elasticity_positive_prices": -0.5601,
+      "arc_elasticities": {
+        "0-5": -0.0592,
+        "5-10": -0.1523,
+        "10-20": -0.4051,
+        "20-30": -0.8806,
+        "30-40": -1.342
+      },
+      "zero_price_effect": 0.0322
+    }
+  }
+}

@@ -1,0 +1,10 @@
+# For Streamlit Community Cloud (the app adds src/ to the import path itself)
+numpy>=1.26
+pandas>=2.1
+scipy>=1.11
+pyyaml>=6.0
+statsmodels>=0.14
+patsy>=0.5
+matplotlib>=3.8
+streamlit>=1.40
+plotly>=5.20

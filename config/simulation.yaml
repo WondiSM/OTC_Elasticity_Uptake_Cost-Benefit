@@ -1,0 +1,177 @@
+# Data-generating process (DGP) for the simulated OTC pill price survey.
+#
+# Every number here is an ILLUSTRATIVE ASSUMPTION chosen to produce a realistic-
+# looking dataset with known ("true") price sensitivities. None of these values
+# are estimates from real data. When the real survey becomes available, the
+# analysis code in this repo runs on it unchanged; this file is only used to
+# create the stand-in dataset.
+
+seed: 20261203
+n_respondents: 6000
+
+# Randomized price arms (USD per month, fully out of pocket), equal allocation.
+price_arms: [0, 5, 10, 20, 30, 40]
+reference_price: 20
+
+# ---------------------------------------------------------------------------
+# Respondent characteristics
+# ---------------------------------------------------------------------------
+age_bands:            # [min_age, max_age, share]; ages drawn uniformly within band
+  - [15, 17, 0.06]
+  - [18, 19, 0.07]
+  - [20, 24, 0.22]
+  - [25, 29, 0.22]
+  - [30, 34, 0.18]
+  - [35, 39, 0.14]
+  - [40, 45, 0.11]
+adolescent_max_age: 19
+
+race_ethnicity:
+  white_nh: 0.52
+  black_nh: 0.15
+  hispanic: 0.21
+  asian_nh: 0.06
+  other_multiracial_nh: 0.06
+
+# Household income bracket: base shares, plus shifts (added to log-odds) by race
+household_income:
+  levels: ["<25k", "25-49k", "50-74k", "75-99k", "100k+"]
+  base_shares: [0.20, 0.24, 0.20, 0.14, 0.22]
+  logodds_shift_by_race:          # applied to the two lowest brackets
+    black_nh: 0.45
+    hispanic: 0.35
+    other_multiracial_nh: 0.15
+
+# Insurance status conditional on income bracket: [private, medicaid, uninsured, other]
+insurance:
+  levels: ["private", "medicaid", "uninsured", "other"]
+  by_income:
+    "<25k":   [0.18, 0.50, 0.27, 0.05]
+    "25-49k": [0.38, 0.32, 0.25, 0.05]
+    "50-74k": [0.64, 0.14, 0.17, 0.05]
+    "75-99k": [0.78, 0.06, 0.11, 0.05]
+    "100k+":  [0.86, 0.02, 0.07, 0.05]
+
+rural_share: 0.18
+
+# Purchase channel at the index visit. P(OTC) = base + bumps (capped at 0.95)
+channel:
+  otc_base: 0.35
+  otc_bump_uninsured: 0.25
+  otc_bump_adolescent: 0.10
+
+# Method used immediately before the index visit, by channel: [none, less_effective, more_effective]
+prior_method:
+  levels: ["none", "less_effective", "more_effective"]
+  by_channel:
+    otc: [0.30, 0.35, 0.35]
+    rx:  [0.10, 0.15, 0.75]
+
+recruitment_source:
+  levels: ["pharmacy_chain", "brand_website", "research_panel"]
+  shares: [0.45, 0.25, 0.30]
+
+# 42 states (approximate population weights; illustrative)
+states:
+  CA: 39.0
+  TX: 30.0
+  FL: 22.6
+  NY: 19.6
+  PA: 13.0
+  IL: 12.5
+  OH: 11.8
+  GA: 11.0
+  NC: 10.8
+  MI: 10.0
+  NJ: 9.3
+  VA: 8.7
+  WA: 7.8
+  AZ: 7.4
+  TN: 7.1
+  MA: 7.0
+  IN: 6.8
+  MO: 6.2
+  MD: 6.2
+  WI: 5.9
+  CO: 5.9
+  MN: 5.7
+  SC: 5.4
+  AL: 5.1
+  LA: 4.6
+  KY: 4.5
+  OR: 4.2
+  OK: 4.0
+  CT: 3.6
+  UT: 3.4
+  IA: 3.2
+  NV: 3.2
+  AR: 3.1
+  KS: 2.9
+  MS: 2.9
+  NM: 2.1
+  NE: 2.0
+  ID: 2.0
+  WV: 1.8
+  HI: 1.4
+  NH: 1.4
+  ME: 1.4
+
+# ---------------------------------------------------------------------------
+# Demand model
+#
+# Each respondent has a latent purchase probability that is linear in price:
+#   p_i(P) = clip( a_i - b_i * P + zero_price_bonus * 1[P == 0], p_min, p_max )
+# with
+#   a_i = intercept + sum(intercept shifts) + N(0, intercept_sd)
+#   b_i = slope_base * exp( sum(log-slope shifts) )
+#
+# The 5-point Likert answer is drawn from p_i:
+#   z_i = p_i + N(0, likert_noise_sd), cut at likert_cutpoints into
+#   very unlikely / somewhat unlikely / neither / somewhat likely / very likely.
+# ---------------------------------------------------------------------------
+demand:
+  intercept: 0.80
+  intercept_sd: 0.12
+  intercept_shifts:
+    prior_method:
+      none: -0.04
+      less_effective: 0.0
+      more_effective: 0.03
+    channel:
+      otc: 0.04
+      rx: 0.0
+  slope_base: 0.0150           # probability points lost per $1, before shifts
+  log_slope_shifts:            # multiplicative effects on the price slope
+    insurance:
+      private: -0.05
+      medicaid: 0.08
+      uninsured: 0.22
+      other: 0.0
+    adolescent: 0.18
+    household_income:
+      "<25k": 0.10
+      "25-49k": 0.05
+      "50-74k": 0.0
+      "75-99k": -0.05
+      "100k+": -0.10
+    race_ethnicity:
+      white_nh: 0.0
+      black_nh: 0.06
+      hispanic: 0.06
+      asian_nh: 0.0
+      other_multiracial_nh: 0.03
+    prior_method:
+      none: 0.10
+      less_effective: 0.04
+      more_effective: -0.08
+    rural: 0.04
+  zero_price_bonus: 0.06       # extra demand when the pill is free ("zero-price effect")
+  p_min: 0.02
+  p_max: 0.98
+
+likert:
+  levels: ["very_unlikely", "somewhat_unlikely", "neither", "somewhat_likely", "very_likely"]
+  cutpoints: [0.2, 0.4, 0.6, 0.8]
+  noise_sd: 0.18
+  # Mapping used by the analysis (from the proposal): Likert -> purchase probability
+  probability_map: [0.10, 0.30, 0.50, 0.70, 0.90]
