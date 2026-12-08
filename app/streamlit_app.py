@@ -192,7 +192,7 @@ with tab1:
                yaxis={"range": [0, 1], "title": "Purchase probability"},
                xaxis={"title": "Monthly price (randomly assigned)", "tickprefix": "$",
                       "tickvals": list(m["price"])})
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
         st.markdown(
             f"Elasticity at $20: **{est['elasticity']:.2f}** "
             f"(95% CI {est['ci_low']:.2f} to {est['ci_high']:.2f}). "
@@ -219,7 +219,7 @@ with tab1:
         layout(fig, "Price elasticity at $20 by group (more negative = more sensitive)",
                height=520, xaxis={"title": "Elasticity", "showgrid": True, "gridcolor": GRID},
                showlegend=False)
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
 
     a = rq1["arcs"][rq1["arcs"]["subgroup"] == sg]
     with st.expander("Arc elasticities and group differences"):
@@ -244,7 +244,7 @@ with tab2:
         layout(fig, "Pregnancies averted per 100,000 enrollees",
                xaxis={"title": "Out-of-pocket price", "tickprefix": "$"},
                yaxis={"title": "Pregnancies averted"}, showlegend=False, bargap=0.15)
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
     with r:
         fig = go.Figure(go.Scatter(
             x=sweep["price"], y=sweep["bcr"], mode="lines+markers",
@@ -259,7 +259,7 @@ with tab2:
         layout(fig, "Benefit–cost ratio", showlegend=False,
                xaxis={"title": "Out-of-pocket price", "tickprefix": "$"},
                yaxis={"title": "Benefit per $1 of cost", "rangemode": "tozero"})
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
     st.caption("Orange marks the price chosen in the sidebar. Lower prices reach more people. "
                "The benefit–cost ratio shows the return on each dollar.")
 
@@ -294,7 +294,7 @@ with tab3:
         layout(fig, f"Benefit–cost ratio at ${price}: {n_draws:,} draws", showlegend=False,
                xaxis={"title": "Benefit–cost ratio", "rangemode": "tozero"},
                yaxis={"title": "Draws"})
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
     with r:
         st.metric("Probability Medicaid saves money (BCR > 1)", f"{(dr['bcr'] > 1).mean():.1%}")
         st.metric("BCR, 95% interval",
@@ -328,7 +328,7 @@ with tab3:
     layout(fig, "Which assumptions move the result most?", height=420, barmode="overlay",
            xaxis={"title": "Benefit–cost ratio" if outcome == "bcr" else "Net benefit ($M)",
                   "showgrid": True, "gridcolor": GRID})
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
     st.caption("Assumptions that move the result by less than 2% are hidden. Baseline uptake "
                "and the at-risk share scale costs and benefits equally, so they change net "
                "benefit but not the benefit–cost ratio.")
@@ -360,7 +360,7 @@ with tab4:
             layout(fig, f"{metric} at ${price}", showlegend=False,
                    yaxis={"autorange": "reversed"},
                    xaxis={"title": metric, "range": [0, eqd[metric].max() * 1.18]})
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, width="stretch")
     st.dataframe(eqd.style.format({"Elasticity at $20": "{:.3f}",
                                    "Averted per 1,000 at risk": "{:.1f}",
                                    "Pregnancies averted": "{:,.0f}", "BCR": "{:.2f}"}),
