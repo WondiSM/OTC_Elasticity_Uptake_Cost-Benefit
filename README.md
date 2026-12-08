@@ -26,6 +26,10 @@ In 2023 the FDA approved the first daily oral contraceptive sold without a presc
 | RQ3 | Medicaid cost–benefit analysis: benefit–cost ratios overall and by subgroup, one-way (tornado) and probabilistic sensitivity analysis (5,000 draws) | ✅ |
 | Dashboard | Interactive Streamlit app: pick a subsidy price, change any assumption, and see demand, pregnancies averted, benefit–cost ratio, uncertainty, and equity results update live | ✅ |
 
+## Guided walkthrough
+
+New to the code? Start with [`walkthrough/`](walkthrough/): a written [tutorial](walkthrough/TUTORIAL.md) and five executed notebooks that rebuild the simulated data, estimate the elasticities, and run the cost–benefit model step by step.
+
 ## Repository layout
 
 ```
@@ -44,6 +48,7 @@ results/rq1/               RQ1 output (CSV tables, figures, summary.md)
 results/rq23/              RQ2/RQ3 output (CSV tables, figures, summary.md)
 docs/data_dictionary.md    Variable definitions
 tests/                     Automated checks
+walkthrough/               Step-by-step tutorial and notebooks
 ```
 
 ## Reproduce
